@@ -1,0 +1,5 @@
+D:\Java Project\Train-Ticket-Reservation-System>git show ec37ec9:src/application.properties
+username=RESERVATION
+password=MANAGER
+driverName = oracle.jdbc.driver.OracleDriver
+connectionString=jdbc:oracle:thin:@localhost:1521:orcl

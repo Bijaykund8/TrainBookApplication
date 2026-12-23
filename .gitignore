@@ -1,2 +1,19 @@
 /build/
 /target/
+# Maven build files
+target/
+*.class
+*.war
+
+# Eclipse local settings
+.settings/
+.metadata/
+
+# Database credentials
+src/application.properties
+
+# Log files
+*.log
+
+# Environment variables
+.env

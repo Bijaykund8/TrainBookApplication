@@ -1,6 +1,5 @@
 # Train Ticket Reservation System 
-<!-- - Youtube video for local setup of similar project: https://www.youtube.com/watch?v=mLFPodZO8Iw -->
-- Youtube video for Step by Step Guide on Local Setup: https://www.youtube.com/watch?v=Wd2GlEJJJlw
+
 <!-- - Live Url: https://traintickets.herokuapp.com <br>  -->
 <!-- - Login Credentials: admin/admin -->
 
@@ -56,13 +55,16 @@ This project is about the Train-Ticket-Reservation-System which is used to view 
 - Oracle ( SQL )
 
 ### ==== Software And Tools Required ======
-- : Git [https://www.youtube.com/watch?v=gv7VPQ4LZ7g]
-- : Java JDK 8+ [https://www.youtube.com/watch?v=O9PWH9SeTTE]
-- : Eclipse EE [https://www.youtube.com/watch?v=8aDsEV7txXE]
-- : Apache Maven [https://www.youtube.com/watch?v=jd2zx3dLjuw]
-- : Tomcat v8.0+ [https://youtu.be/mLFPodZO8Iw?t=903]
-- : Oracle (SQL) / SQL PLUS [https://www.youtube.com/watch?v=ZYOqykEDSqU]
-- : Oracle SQL Developer [https://www.youtube.com/watch?v=2a1JKIGVtd0]
+| Java JDK | 25.0.3 (LTS) |
+| Apache Maven | 3.10.3 |
+| Apache Tomcat | 9.0 |
+| Oracle Database | Oracle Database Free |
+| Oracle SQL*Plus | 23.26.3.0.0 |
+| Oracle SQL Developer | Database Management Tool |
+| Eclipse IDE | Enterprise Java and Web Development |
+| Git | Version Control System |
+| GitHub | Source Code Management |
+| Web Browser | Google Chrome / Microsoft Edge |
 
 ### ========== Dummy Database Initialization ===========
 
@@ -132,8 +134,12 @@ CREATE TABLE "RESERVATION"."HISTORY"
 
 COMMIT;
 
-INSERT INTO RESERVATION.ADMIN VALUES('admin@demo.com','admin','System','Admin','Demo Address 123 colony','9874561230');
-INSERT INTO RESERVATION.CUSTOMER VALUES('shashi@demo.com','shashi','Shashi','Raj','Kolkata, West Bengal',954745222);
+INSERT INTO RESERVATION.ADMIN VALUES
+('admin@trainbook.com','admin123','TrainBook','Admin',
+'Hyderabad, Telangana',9000000001);
+INSERT INTO RESERVATION.CUSTOMER VALUES
+('bijay@trainbook.com','bijay123','Bijay','Kund',
+'Baripada, Odisha',9000000002);
 
 INSERT INTO RESERVATION.TRAIN VALUES(10001,'JODHPUR EXP','HOWRAH','JODHPUR', 152, 490.50);
 INSERT INTO RESERVATION.TRAIN VALUES(10002,'YAMUNA EXP','GAYA','DELHI', 52, 550.50);
@@ -142,9 +148,17 @@ INSERT INTO RESERVATION.TRAIN VALUES(10004,'JAN SATABDI EXP','RANCHI','PATNA', 1
 INSERT INTO RESERVATION.TRAIN VALUES(10005,'GANGE EXP','MUMBAI','KERALA', 12, 945);
 INSERT INTO RESERVATION.TRAIN VALUES(10006,'GARIB RATH EXP','PATNA','DELHI', 1, 1450.75);
 
-INSERT INTO RESERVATION.HISTORY VALUES('BBC374-NSDF-4673','shashi@demo.com',10001,TO_DATE('02-FEB-2024'), 'HOWRAH', 'JODHPUR', 2, 981);
-INSERT INTO RESERVATION.HISTORY VALUES('BBC375-NSDF-4675','shashi@demo.com',10004,TO_DATE('12-JAN-2024'), 'RANCHI', 'PATNA', 1, 550);
-INSERT INTO RESERVATION.HISTORY VALUES('BBC373-NSDF-4674','shashi@demo.com',10006,TO_DATE('22-JULY-2024'), 'PATNA', 'DELHI', 3, 4352.25);
+INSERT INTO RESERVATION.HISTORY VALUES
+('BBC374-NSDF-4673','bijay@trainbook.com',10001,
+DATE '2024-02-02','HOWRAH','JODHPUR',2,981);
+
+INSERT INTO RESERVATION.HISTORY VALUES
+('BBC375-NSDF-4675','bijay@trainbook.com',10004,
+DATE '2024-01-12','RANCHI','PATNA',1,550);
+
+INSERT INTO RESERVATION.HISTORY VALUES
+('BBC373-NSDF-4674','bijay@trainbook.com',10006,
+DATE '2024-07-22','PATNA','DELHI',3,4352.25);
 
 COMMIT;
 ```
@@ -156,70 +170,84 @@ SELECT * FROM TRAIN;
 SELECT * FROM HISTORY;
 
 ```
-Note: If any of the above commands fails, please try to fix it first and then proceed to next step
-	
-### ====== Importing and Running the Project Through Eclipse EE ===========
-Step 0: Open Eclipse Enterprise Edition. [Install if not available](https://www.youtube.com/watch?v=8aDsEV7txXE)
-
-Step 1: Click On File > Import > Git > Projects From Git > Clone Uri  > Paste The Repository Url: ```https://github.com/shashirajraja/Train-Ticket-Reservation-System.git``` > Next > Select Master Branch > Next > Finish
-
-Step 2.A: Right Click on Project > Run as > Maven Build > In the goals field enter "clean install" > apply > run
-
-Step 2.B: Right Click On Project > Build Path > Configure Build Path > Libraries > Remove And Update Any Libraries With Red Mark > Finish
-
-Step 3: [Only if Tomcat v8.0 is not Configured in Eclipse]: Right Click On Project > Run As > Run On Server > Select Tomcat v8.0 > (Select Tomcat V8.0 Installation Location If Asked) Next > Add <project-name> > Finish
-
-Step 4: In The Server Tab > Double Click On Tomcat Server > Ports  > Change The Port Number For Http/1.1 To 8083 > Close And Save
-
-Step 5: Right Click On Project > Run As > Run On Server > Select Tomcat V8.0 > Next > Add All> Done
-
-Step 6: Check Running The Site At  <a Href="Http://localhost:8083/trainbook/">http://localhost:8083/trainbook/</a>
-
-Step 7: Default Username And Password For Admin Is "admin@demo.com" And "admin"
-
-Step 8: Default Username And Password For User Is "shashi@demo.com" And "shashi"
-
+----Admin---
+ Default Username and Password for Admin are "admin@trainbook.com" and "admin123".
+----User----
+ Default Username and Password for User are "bijay@trainbook.com" and "bijay123".
 
 
 ### The Screenshots of some of the  webPages of this project are Here:
 
-1. Login Page
-<img width="100%" alt="Login to Book Trains" src="https://user-images.githubusercontent.com/34605595/232219369-85b55a1d-6640-4821-941a-dcca08036fbe.png">
 
-2. Register New User
-<img width="100%" alt="Register New User" src="https://user-images.githubusercontent.com/34605595/232219485-2b00949a-be20-44f7-b6c1-107213221f94.png">
+#### 1. Add Trains By Admin
 
-3. User Profile
-<img width="100%" alt="View User Profile" src="https://user-images.githubusercontent.com/34605595/232219729-2720e50f-e14b-4253-831a-85c59e3054b3.png">
+<img src="screenshots/Add-Trains-By-Admin.png" alt="Add Trains By Admin" width="100%">
 
-4. Search Trains Between Stations
-<img width="100%" alt="Search Trains Between Stations" src="https://user-images.githubusercontent.com/34605595/232220357-54b634d6-afae-427c-b3af-57b372b70906.png">
+#### 2. Booked Ticket Information
 
-5. View Trains
-<img width="100%" alt="View Available Trains" src="https://user-images.githubusercontent.com/34605595/232219905-983eeefe-977b-40ad-a695-4ec577272dcc.png">
+<img src="screenshots/Booked-Ticket-Information.png" alt="Booked Ticket Information" width="100%">
 
-7. Book Trains
-<img width="100%" alt="Book Trains Project" src="https://user-images.githubusercontent.com/34605595/232220107-415b251f-90b9-4e70-aff8-e94d370927f6.png">
+#### 3. Book Trains
 
-8. Payment Gateway
-<img width="100%" alt="Pay to Book Trains" src="https://user-images.githubusercontent.com/34605595/232220744-351c2c6d-e1f6-49ad-a11b-7680aa63dbe3.png">
+<img src="screenshots/Book-Trains.png" alt="Book Trains" width="100%">
 
-9. Booked Ticket Information
-<img width="100%" alt="Show Booked Ticket Details" src="https://user-images.githubusercontent.com/34605595/232220935-654bda38-cbde-4203-84b8-3078a32ac6ec.png">
+#### 4. Change Password
 
-10. Ticket Booking History
-<img width="100%" alt="All Ticket Booking History" src="https://user-images.githubusercontent.com/34605595/232220491-3e7996cb-a54c-4375-a35a-6ab1d211a001.png">
+<img src="screenshots/Change-Password.png" alt="Change Password" width="100%">
 
-11. Fare Enquiry
-<img alt="Fare Enquiry between stations" src="https://github.com/shashirajraja/Train-Ticket-Reservation-System/blob/master/Screenshots/fareenquiry.png" width="100%">
+#### 5. Fare Enquiry
 
-12. Change Password
-<img alt="Change user Password" src="https://github.com/shashirajraja/Train-Ticket-Reservation-System/blob/master/Screenshots/passwordchange.png" width="100%">
+<img src="screenshots/Fare-Enquiry.png" alt="Fare Enquiry" width="100%">
 
-13. Add Trains By Admin
-<img alt="Admin Home" src="https://github.com/shashirajraja/Train-Ticket-Reservation-System/blob/master/Screenshots/addtrains.png" width="100%">
+#### 6. Login Page
+
+<img src="screenshots/Login-Page.png" alt="Login Page" width="100%">
+
+#### 7. National Ticket Booking Spot
+
+<img src="screenshots/National-Ticket-Booking-Spot.png" alt="National Ticket Booking Spot" width="100%">
+
+#### 8. Payment Gateway
+
+<img src="screenshots/Payment-Gateway.png" alt="Payment Gateway" width="100%">
+
+#### 9. Search Between Stations
+
+<img src="screenshots/Search-Between-Station.png" alt="Search Between Stations" width="100%">
+
+#### 10. Ticket Booking History
+
+<img src="screenshots/Ticket-Booking-History.png" alt="Ticket Booking History" width="100%">
+
+#### 11. User Profile
+
+<img src="screenshots/User-Profile.png" alt="User Profile" width="100%">
+
+#### 12. View Trains
+
+<img src="screenshots/View-Train.png" alt="View Trains" width="100%">
 
 
-#### "Suggestions and project Improvement are Invited"
-#### Shashi Raj
-##### Project Leader
+---
+
+## Developer & Maintainer
+
+**Bijay Kund**  
+Java Full Stack Developer
+
+Customized and maintained TrainBook as a hands-on project
+to strengthen Core Java, JDBC, Servlets, Oracle SQL,
+and full-stack web development skills.
+
+
+## Contributions & Feedback
+
+Suggestions, feedback, bug reports, and project
+improvements are always welcome.
+
+---
+
+⭐ If you find this project useful, consider giving
+it a star on GitHub.
+
+**Thank you for visiting TrainBook!**
